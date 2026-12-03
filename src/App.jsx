@@ -17,6 +17,9 @@ import Home
 import About
     from "./pages/About.jsx";
 
+import Contacts
+    from "./pages/Contacts.jsx";
+
 
 function App() {
     const [page, setPage] =
@@ -44,6 +47,10 @@ function App() {
 
                 {page === "about" && (
                     <About />
+                )}
+
+                {page === "contacts" && (
+                    <Contacts />
                 )}
 
             </main>

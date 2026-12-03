@@ -636,3 +636,92 @@ button:hover {
     word-break:
         break-word;
 }
+/* =========================
+   CONTACT FORMS
+========================= */
+
+.contact-form {
+    width: 100%;
+    max-width: 520px;
+
+    padding: 20px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+
+.contact-form__item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    margin-bottom: 16px;
+}
+
+
+.contact-form__label,
+.contact-form label {
+    font-weight: 600;
+}
+
+
+.contact-form__input,
+.contact-form__textarea,
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+
+    padding: 10px 12px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 6px;
+
+    background:
+        var(--surface);
+
+    color:
+        var(--text);
+
+    font: inherit;
+
+    outline: none;
+}
+
+
+.contact-form__textarea,
+.contact-form textarea {
+    min-height: 110px;
+
+    resize: vertical;
+}
+
+
+.contact-form__input:focus,
+.contact-form__textarea:focus,
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color:
+        var(--brand);
+}
+
+
+.form-error {
+    color: #dc2626;
+}
+
+
+.form-success {
+    color: #16a34a;
+
+    margin-top: 12px;
+}

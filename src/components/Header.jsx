@@ -28,15 +28,13 @@ export default function Header({
             <div className="header__top">
 
                 <h1 className="header__title">
-                    Лабораторна робота №10
+                    Лабораторна робота №11
                 </h1>
 
 
                 <button
                     type="button"
-                    onClick={
-                        toggleTheme
-                    }
+                    onClick={toggleTheme}
                 >
                     {theme === "light"
                         ? "Темна тема"
@@ -87,6 +85,20 @@ export default function Header({
                     }
                 >
                     Про нас
+                </a>
+
+
+                <a
+                    href="#"
+                    className="nav__link"
+                    onClick={(event) =>
+                        handleNavigate(
+                            event,
+                            "contacts"
+                        )
+                    }
+                >
+                    Контакти
                 </a>
 
             </nav>

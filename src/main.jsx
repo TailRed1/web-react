@@ -6,8 +6,21 @@ import "./styles/main.scss";
 
 import App from "./App.jsx";
 
-createRoot(document.getElementById("root")).render(
+import {
+    ThemeProvider,
+} from "./context/ThemeContext.jsx";
+
+
+createRoot(
+    document.getElementById("root")
+).render(
     <StrictMode>
-        <App />
+
+        <ThemeProvider initial="light">
+
+            <App />
+
+        </ThemeProvider>
+
     </StrictMode>
 );

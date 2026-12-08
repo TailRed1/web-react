@@ -1,26 +1,22 @@
-import {
-    useTheme,
-} from "../context/ThemeContext.jsx";
+import { NavLink } from "react-router";
+import { useTheme } from "../context/ThemeContext.jsx";
 
+export default function Header() {
+    const { theme, toggleTheme } = useTheme();
 
-export default function Header({
-    onNavigate,
-}) {
-    const {
-        theme,
-        toggleTheme,
-    } = useTheme();
+    function getNavLinkClass({ isActive, isPending }) {
+        let classes = "nav__link";
 
+        if (isActive) {
+            classes += " nav__link--active";
+        }
 
-    function handleNavigate(
-        event,
-        page
-    ) {
-        event.preventDefault();
+        if (isPending) {
+            classes += " nav__link--pending";
+        }
 
-        onNavigate(page);
+        return classes;
     }
-
 
     return (
         <header className="header">
@@ -28,9 +24,8 @@ export default function Header({
             <div className="header__top">
 
                 <h1 className="header__title">
-                    Лабораторна робота №11
+                    Лабораторна робота №12
                 </h1>
-
 
                 <button
                     type="button"
@@ -43,63 +38,29 @@ export default function Header({
 
             </div>
 
-
             <nav className="nav">
 
-                <a
-                    href="#"
-                    className="nav__link"
-                    onClick={(event) =>
-                        handleNavigate(
-                            event,
-                            "home"
-                        )
-                    }
+                <NavLink
+                    to="/"
+                    end
+                    className={getNavLinkClass}
                 >
                     Головна
-                </a>
+                </NavLink>
 
-
-                <a
-                    href="#"
-                    className="nav__link"
-                    onClick={(event) =>
-                        handleNavigate(
-                            event,
-                            "home"
-                        )
-                    }
-                >
-                    Новини
-                </a>
-
-
-                <a
-                    href="#"
-                    className="nav__link"
-                    onClick={(event) =>
-                        handleNavigate(
-                            event,
-                            "about"
-                        )
-                    }
+                <NavLink
+                    to="/about"
+                    className={getNavLinkClass}
                 >
                     Про нас
-                </a>
+                </NavLink>
 
-
-                <a
-                    href="#"
-                    className="nav__link"
-                    onClick={(event) =>
-                        handleNavigate(
-                            event,
-                            "contacts"
-                        )
-                    }
+                <NavLink
+                    to="/contacts"
+                    className={getNavLinkClass}
                 >
                     Контакти
-                </a>
+                </NavLink>
 
             </nav>
 

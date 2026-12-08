@@ -1,8 +1,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
+import { Provider } from "react-redux";
 
-import { ThemeProvider } from "./context/ThemeContext.jsx";
+import { store } from "./app/store.js";
 
 import "./styles/tw.css";
 import "./styles/main.scss";
@@ -11,10 +12,10 @@ import App from "./App.jsx";
 
 createRoot(document.getElementById("root")).render(
     <StrictMode>
-        <BrowserRouter>
-            <ThemeProvider initial="light">
+        <Provider store={store}>
+            <BrowserRouter>
                 <App />
-            </ThemeProvider>
-        </BrowserRouter>
+            </BrowserRouter>
+        </Provider>
     </StrictMode>
 );

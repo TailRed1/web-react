@@ -1,8 +1,17 @@
+import { useEffect } from "react";
 import { NavLink } from "react-router";
-import { useTheme } from "../context/ThemeContext.jsx";
+import { useSelector, useDispatch } from "react-redux";
+
+import { toggleTheme } from "../features/theme/themeSlice.js";
 
 export default function Header() {
-    const { theme, toggleTheme } = useTheme();
+    const mode = useSelector((state) => state.theme.mode);
+
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        document.documentElement.dataset.theme = mode;
+    }, [mode]);
 
     function getNavLinkClass({ isActive, isPending }) {
         let classes = "nav__link";
@@ -24,14 +33,14 @@ export default function Header() {
             <div className="header__top">
 
                 <h1 className="header__title">
-                    Лабораторна робота №12
+                    Лабораторна робота №13
                 </h1>
 
                 <button
                     type="button"
-                    onClick={toggleTheme}
+                    onClick={() => dispatch(toggleTheme())}
                 >
-                    {theme === "light"
+                    {mode === "light"
                         ? "Темна тема"
                         : "Світла тема"}
                 </button>

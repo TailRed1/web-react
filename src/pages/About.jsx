@@ -1,128 +1,93 @@
-import {
-    useMemo,
-    useState,
-} from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
-import {
-    useFetchEmployees,
-} from "../hooks/useFetchEmployees.js";
+import { fetchEmployees } from "../features/employees/employeesThunks.js";
 
-import EmployeeCard
-    from "../components/EmployeeCard.jsx";
-
-
-const ENDPOINT =
-    "https://jsonplaceholder.typicode.com/users";
-
+import EmployeeCard from "../components/EmployeeCard.jsx";
 
 export default function About() {
-    const {
-        data,
-        loading,
-        error,
-    } = useFetchEmployees(ENDPOINT);
+    const dispatch = useDispatch();
 
-    const [q, setQ] =
-        useState("");
+    const { items, status, error } = useSelector(
+        (state) => state.employees
+    );
 
+    const [q, setQ] = useState("");
 
-    const filteredEmployees =
-        useMemo(() => {
+    useEffect(() => {
+        if (status === "idle") {
+            dispatch(fetchEmployees());
+        }
+    }, [status, dispatch]);
 
-            if (!q.trim()) {
-                return data;
-            }
+    const filteredEmployees = useMemo(() => {
+        const data = Array.isArray(items) ? items : [];
 
-            const query =
-                q.toLowerCase();
+        const query = q.trim().toLowerCase();
 
-            return data.filter(
-                (employee) => {
+        if (!query) {
+            return data;
+        }
 
-                    const name =
-                        employee.name
-                            ?.toLowerCase() ??
-                        "";
+        return data.filter((employee) => {
+            const name =
+                employee.name?.toLowerCase() ?? "";
 
-                    const company =
-                        employee.company
-                            ?.name
-                            ?.toLowerCase() ??
-                        "";
+            const company =
+                employee.company?.name?.toLowerCase() ?? "";
 
-                    return (
-                        name.includes(query) ||
-                        company.includes(query)
-                    );
-                }
+            return (
+                name.includes(query) ||
+                company.includes(query)
             );
+        });
+    }, [items, q]);
 
-        }, [data, q]);
-
-
-    if (loading) {
-        return (
-            <p>
-                Завантаження...
-            </p>
-        );
-    }
-
-
-    if (error) {
-        return (
-            <p>
-                Помилка:
-                {" "}
-                {error.message}
-            </p>
-        );
-    }
-
+    const loading = status === "loading";
+    const hasError = status === "failed";
 
     return (
         <section className="about">
 
-            <h2>
-                Наша команда
-            </h2>
+            <h2>Наша команда</h2>
 
             <input
                 type="search"
                 value={q}
                 onChange={(event) =>
-                    setQ(
-                        event.target.value
-                    )
+                    setQ(event.target.value)
                 }
                 placeholder="Пошук за ім'ям або компанією"
             />
 
+            {loading && (
+                <p>Завантаження...</p>
+            )}
 
-            {filteredEmployees.length === 0 ? (
-
-                <p>
-                    Нічого не знайдено
+            {hasError && (
+                <p className="form-error">
+                    Помилка: {error}
                 </p>
+            )}
 
-            ) : (
+            {status === "succeeded" &&
+                filteredEmployees.length === 0 && (
+                    <p>Нічого не знайдено</p>
+                )}
 
-                <div className="employees">
+            {status === "succeeded" &&
+                filteredEmployees.length > 0 && (
+                    <div className="employees">
 
-                    {filteredEmployees.map(
-                        (employee) => (
+                        {filteredEmployees.map((employee) => (
                             <EmployeeCard
                                 key={employee.id}
-                                employee={
-                                    employee
-                                }
+                                employee={employee}
                             />
-                        )
-                    )}
+                        ))}
 
-                </div>
-
-            )}
+                    </div>
+                )}
 
         </section>
     );

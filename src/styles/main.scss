@@ -757,3 +757,26 @@ button:hover {
     border-radius: 6px;
     text-decoration: none;
 }
+
+.sidebar__list a.active {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+
+:root[data-theme="dark"] {
+    --bg: #081020;
+    --surface: #101528;
+    --text: #f7fafc;
+    --muted: #b7bfd3;
+    --border: #323a5b;
+    --brand: #6aa2ff;
+    --brand-light: #97c3ff;
+
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="dark"] body {
+    background-color: var(--bg);
+    color: var(--text);
+}

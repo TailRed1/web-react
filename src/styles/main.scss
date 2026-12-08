@@ -725,3 +725,35 @@ button:hover {
 
     margin-top: 12px;
 }
+
+.nav__link--active {
+    color: var(--brand);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.nav__link--pending {
+    opacity: 0.6;
+}
+
+.not-found h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.not-found p {
+    margin-bottom: 12px;
+}
+
+.not-found__button {
+    display: inline-block;
+    padding: 10px 16px;
+    margin-top: 10px;
+
+    background: var(--brand);
+    color: white;
+
+    border-radius: 6px;
+    text-decoration: none;
+}

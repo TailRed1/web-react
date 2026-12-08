@@ -1,30 +1,34 @@
+import { NavLink } from "react-router";
+
 export default function Sidenav() {
     return (
         <aside className="sidenav">
             <section className="sidebar">
+
                 <h3 className="sidebar__title">
                     Меню
                 </h3>
 
                 <ul className="sidebar__list">
                     <li>
-                        <a href="#">
+                        <NavLink to="/" end>
                             Головна
-                        </a>
+                        </NavLink>
                     </li>
 
                     <li>
-                        <a href="#">
-                            Новини
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#">
+                        <NavLink to="/about">
                             Про нас
-                        </a>
+                        </NavLink>
+                    </li>
+
+                    <li>
+                        <NavLink to="/contacts">
+                            Контакти
+                        </NavLink>
                     </li>
                 </ul>
+
             </section>
         </aside>
     );

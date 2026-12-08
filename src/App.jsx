@@ -1,66 +1,28 @@
-import {
-    useState,
-} from "react";
+import { Routes, Route } from "react-router";
 
-import Header
-    from "./components/Header.jsx";
+import RootLayout from "./layouts/RootLayout.jsx";
 
-import Sidenav
-    from "./components/Sidenav.jsx";
-
-import Footer
-    from "./components/Footer.jsx";
-
-import Home
-    from "./pages/Home.jsx";
-
-import About
-    from "./pages/About.jsx";
-
-import Contacts
-    from "./pages/Contacts.jsx";
-
+import Home from "./pages/Home.jsx";
+import About from "./pages/About.jsx";
+import Contacts from "./pages/Contacts.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
 function App() {
-    const [page, setPage] =
-        useState("home");
-
-
     return (
-        <div className="layout">
+        <Routes>
+            <Route path="/" element={<RootLayout />}>
 
-            <Header
-                onNavigate={
-                    setPage
-                }
-            />
+                <Route index element={<Home />} />
 
+                <Route path="about" element={<About />} />
 
-            <Sidenav />
+                <Route path="contacts" element={<Contacts />} />
 
+                <Route path="*" element={<NotFound />} />
 
-            <main className="main">
-
-                {page === "home" && (
-                    <Home />
-                )}
-
-                {page === "about" && (
-                    <About />
-                )}
-
-                {page === "contacts" && (
-                    <Contacts />
-                )}
-
-            </main>
-
-
-            <Footer />
-
-        </div>
+            </Route>
+        </Routes>
     );
 }
-
 
 export default App;

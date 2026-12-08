@@ -1,32 +1,29 @@
 import { useState } from "react";
+import { useNavigateCountdown } from "../hooks/useNavigateCountdown.js";
 
 export default function ContactFormBasic() {
-    const [status, setStatus] =
-        useState("idle");
+    const [status, setStatus] = useState("idle");
+    const [error, setError] = useState("");
 
-    const [error, setError] =
-        useState("");
-
+    const { secondsLeft, startCountdown } =
+        useNavigateCountdown();
 
     const endpoint = "/echo/post";
-
 
     async function onSubmit(event) {
         event.preventDefault();
 
+        const form = event.currentTarget;
+        const formData = new FormData(form);
+
         setStatus("loading");
         setError("");
 
-        const formData =
-            new FormData(event.target);
-
         try {
-            const response =
-                await fetch(endpoint, {
-                    method: "POST",
-                    body: formData,
-                });
-
+            const response = await fetch(endpoint, {
+                method: "POST",
+                body: formData,
+            });
 
             if (!response.ok) {
                 throw new Error(
@@ -34,39 +31,33 @@ export default function ContactFormBasic() {
                 );
             }
 
+            const json = await response.json();
 
-            const json =
-                await response.json();
-
-            console.log(
-                "FormData response:",
-                json
-            );
+            console.log("FormData response:", json);
 
             setStatus("success");
 
-            event.target.reset();
+            form.reset();
+
+            startCountdown(5, "/", {
+                replace: true,
+                state: {
+                    from: "contact-success",
+                },
+            });
 
         } catch (err) {
-
-            setError(
-                err.message ||
-                "Network error"
-            );
-
+            setError(err.message || "Network error");
             setStatus("error");
         }
     }
-
 
     return (
         <form
             className="contact-form"
             onSubmit={onSubmit}
         >
-
             <div className="contact-form__item">
-
                 <label htmlFor="basic-name">
                     ПІБ
                 </label>
@@ -78,12 +69,9 @@ export default function ContactFormBasic() {
                     placeholder="Ваше ПІБ"
                     required
                 />
-
             </div>
 
-
             <div className="contact-form__item">
-
                 <label htmlFor="basic-email">
                     Email
                 </label>
@@ -95,12 +83,9 @@ export default function ContactFormBasic() {
                     placeholder="you@example.com"
                     required
                 />
-
             </div>
 
-
             <div className="contact-form__item">
-
                 <label htmlFor="basic-message">
                     Повідомлення
                 </label>
@@ -111,14 +96,13 @@ export default function ContactFormBasic() {
                     placeholder="Ваше повідомлення"
                     required
                 />
-
             </div>
-
 
             <button
                 type="submit"
                 disabled={
-                    status === "loading"
+                    status === "loading" ||
+                    status === "success"
                 }
             >
                 {status === "loading"
@@ -126,22 +110,20 @@ export default function ContactFormBasic() {
                     : "Надіслати (FormData)"}
             </button>
 
-
             {status === "success" && (
                 <p className="form-success">
-                    Відправлено!
-                    Перевір відповідь
-                    у консолі.
+                    Повідомлення надіслано!
+                    <br />
+                    Перехід на головну через:
+                    {" "}{secondsLeft} сек.
                 </p>
             )}
-
 
             {status === "error" && (
                 <p className="form-error">
                     Помилка: {error}
                 </p>
             )}
-
         </form>
     );
 }
